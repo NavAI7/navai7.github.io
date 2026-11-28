@@ -632,7 +632,8 @@ em{ font-style:italic; }
 
 /* Six links wrapped onto two lines between the phone menu and full desktop. */
 @media (min-width:721px) and (max-width:960px){
-  .nav-links{ gap:20px; }
+  .nav{ gap:24px; }
+  .nav-links{ gap:clamp(12px, 1.8vw, 20px); }
   .nav-links a{ white-space:nowrap; font-size:12px; }
   .nav-links .idx{ display:none; }
 }

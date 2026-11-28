@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21" />
+<link rel="stylesheet" href="styles.css?v=22" />
 <noscript><style>
   .reveal, .reveal.in{ opacity:1 !important; transform:none !important; filter:none !important; }
 </style></noscript>
@@ -47,7 +47,7 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#why"><span class="idx">01</span>Why Me</a></li>
+      <li><a href="#why"><span class="idx">01</span>What I Bring</a></li>
       <li><a href="#projects"><span class="idx">02</span>Work</a></li>
       <li><a href="#career"><span class="idx">03</span>Career</a></li>
       <li><a href="knowledge-layer.html"><span class="idx">04</span>Knowledge Layer</a></li>
@@ -85,8 +85,8 @@
       </li>
       <li class="kpi">
         <strong class="kpi-value"><small>up to </small><span data-count="65">65</span>%</strong>
-        <span class="kpi-name">less spent on LLM calls</span>
-        <span class="kpi-why">Repeat requests are answered from cache instead of a new model call, so agents cost less to run at scale.</span>
+        <span class="kpi-name">less $ spent on LLM calls</span>
+        <span class="kpi-why">The parts of a prompt that repeat on every call, like instructions and tool lists, are cached and cost a fraction to reuse.</span>
       </li>
       <li class="kpi">
         <strong class="kpi-value">#1<small> of 250+</small></strong>
@@ -95,7 +95,7 @@
       </li>
     </ul>
     <div class="hero-actions">
-      <a href="#why" class="btn btn-solid">Why hire me<span class="arrow">&darr;</span></a>
+      <a href="#why" class="btn btn-solid">What I bring<span class="arrow">&darr;</span></a>
       <a href="mailto:navneethak.work@gmail.com" class="btn btn-outline">Email me</a>
     </div>
   </section>
@@ -137,11 +137,11 @@
   </section>
   </div>
 
-  <!-- WHY HIRE ME: four claims, each with its proof -->
+  <!-- WHAT I BRING: four claims, each with its proof -->
   <section id="why" class="section why">
     <div class="section-head reveal">
       <span class="section-num">01</span>
-      <h2>Why hire me</h2>
+      <h2>What I bring</h2>
     </div>
     <ol class="why-list">
       <li class="why-item reveal">
@@ -207,17 +207,17 @@
         <li class="stk-item">
           <details class="cp-card has-scene" id="work-agent-harness">
             <summary>
-              <svg class="scene" viewBox="0 0 280 110" role="img" aria-label="Agents calling an LLM through a cache, with the cost bar falling" focusable="false"><rect class="sc-box" x="10" y="8" width="42" height="20" rx="4"/><text x="31" y="21" text-anchor="middle">agent</text><rect class="sc-box" x="10" y="38" width="42" height="20" rx="4"/><text x="31" y="51" text-anchor="middle">agent</text><rect class="sc-box" x="10" y="68" width="42" height="20" rx="4"/><text x="31" y="81" text-anchor="middle">agent</text><path class="sc-line" d="M52 18L112 50M52 48L112 52M52 78L112 54M168 52H222"/><rect class="sc-box sc-strong" x="112" y="38" width="56" height="28" rx="5"/><text x="140" y="55" text-anchor="middle">cache</text><rect class="sc-box" x="222" y="38" width="48" height="28" rx="5"/><text x="246" y="55" text-anchor="middle">LLM</text><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="0s"/><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M52 18 L112 50 L52 18"/></circle><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="3.6s" begin="0.7s" repeatCount="indefinite" path="M52 48 L112 52 L222 52 L112 52 L52 48"/></circle><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="1.4s"/><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" path="M52 78 L112 54 L52 78"/></circle><text x="10" y="104">cost</text><rect class="sc-track" x="36" y="98" width="196" height="7" rx="3.5"/><rect class="sc-cost" x="36" y="98" width="196" height="7" rx="3.5"/><text class="sc-em" x="270" y="105" text-anchor="end">&#8722;65%</text></svg>
+              <svg class="scene" viewBox="0 0 280 110" role="img" aria-label="Agents calling an LLM, with the repeated part of each prompt served from a cache and the cost bar falling" focusable="false"><rect class="sc-box" x="10" y="8" width="42" height="20" rx="4"/><text x="31" y="21" text-anchor="middle">agent</text><rect class="sc-box" x="10" y="38" width="42" height="20" rx="4"/><text x="31" y="51" text-anchor="middle">agent</text><rect class="sc-box" x="10" y="68" width="42" height="20" rx="4"/><text x="31" y="81" text-anchor="middle">agent</text><path class="sc-line" d="M52 18L112 50M52 48L112 52M52 78L112 54M168 52H222"/><rect class="sc-box sc-strong" x="112" y="38" width="56" height="28" rx="5"/><text x="140" y="55" text-anchor="middle">cache</text><rect class="sc-box" x="222" y="38" width="48" height="28" rx="5"/><text x="246" y="55" text-anchor="middle">LLM</text><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="0s"/><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M52 18 L112 50 L222 52 L112 50 L52 18"/></circle><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="0.7s"/><animateMotion dur="3.6s" begin="0.7s" repeatCount="indefinite" path="M52 48 L112 52 L222 52 L112 52 L52 48"/></circle><circle class="sc-dot sc-move" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="1.4s"/><animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite" path="M52 78 L112 54 L222 52 L112 54 L52 78"/></circle><text x="10" y="104">$</text><rect class="sc-track" x="36" y="98" width="196" height="7" rx="3.5"/><rect class="sc-cost" x="36" y="98" width="196" height="7" rx="3.5"/><text class="sc-em" x="270" y="105" text-anchor="end">&#8722;65%</text></svg>
               <h4>Agent Harness</h4>
               <svg class="cp-glyph" viewBox="0 0 72 48" aria-hidden="true" focusable="false"><rect x="6" y="6" width="10" height="38" rx="2" class="g-p" style="--i:0"/><rect x="22" y="17" width="10" height="27" rx="2" class="g-p" style="--i:1"/><rect x="38" y="26" width="10" height="18" rx="2" class="g-p" style="--i:2"/><rect x="54" y="32" width="10" height="12" rx="2" class="g-p" style="--i:3"/></svg>
               <span class="cp-result">Up to 65%</span>
-              <span class="cp-label">less spent on LLM calls: repeat requests come back from cache, not a new model call</span>
+              <span class="cp-label">less $ spent on LLM calls: the parts of a prompt that repeat are cached, so they cost a fraction to reuse</span>
               <span class="cp-more" aria-hidden="true"></span>
             </summary>
             <div class="cp-body">
             <ul>
               <li>Led the move to a middleware-based setup on LangGraph, an open-source agent framework</li>
-              <li>Added LLM response caching</li>
+              <li>Added LLM input caching, so repeated prompt parts aren&rsquo;t paid for in full on every call</li>
               <li>Shared by the agent products on the platform</li>
             </ul>
             </div>
