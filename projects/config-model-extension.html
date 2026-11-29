@@ -57,10 +57,10 @@
   <p class="doc-skim-label">TL;DR</p>
   <div class="doc-skim">
     <div class="doc-skim-item"><span>Problem</span><p>Configuration took 4&ndash;6 months, was expert-bound, and relied on fragile manual dependency tracking.</p></div>
-    <div class="doc-skim-item"><span>User</span><p>Configurators, who use the o9 Solution Architect agent to provision or extend a tenant's configuration.</p></div>
+    <div class="doc-skim-item"><span>User</span><p>Configurators, who use the o9 Solution Architect agent to provision or extend a tenant's configuration, and pre-sales building prospect demos.</p></div>
     <div class="doc-skim-item"><span>Decision</span><p>Shipped the agent's core capabilities before any dedicated UI, and scoped exactly which edits it could make safely on its own.</p></div>
-    <div class="doc-skim-item"><span>Outcome</span><p>4&ndash;6 month builds now ship in days, with a person approving each phase or auto mode applying what&rsquo;s safe.</p></div>
-    <div class="doc-skim-item"><span>My role</span><p>Scoped the PRD, defined capability boundaries and edit safety, deferred the UI, and set success metrics.</p></div>
+    <div class="doc-skim-item"><span>Outcome</span><p>4&ndash;6 month builds now ship in days, and pre-sales demo in hours to days. Tested on real prospects&rsquo; requirements and judged by pre-sales.</p></div>
+    <div class="doc-skim-item"><span>My role</span><p>Ran the user research, wrote the PRD, set the guardrails and edit safety, deferred the UI, and set success metrics.</p></div>
   </div>
 </div>
 
@@ -76,8 +76,9 @@
       <li><a href="#system"><span class="doc-toc-num">05</span>System approach</a></li>
       <li><a href="#pm-decisions"><span class="doc-toc-num">06</span>Key PM decisions</a></li>
       <li><a href="#trust"><span class="doc-toc-num">07</span>Human-in-the-loop &amp; trust</a></li>
-      <li><a href="#tradeoffs"><span class="doc-toc-num">08</span>Tradeoffs &amp; risks</a></li>
-      <li><a href="#impact"><span class="doc-toc-num">09</span>Impact</a></li>
+      <li><a href="#evals"><span class="doc-toc-num">08</span>How we tested it</a></li>
+      <li><a href="#tradeoffs"><span class="doc-toc-num">09</span>Tradeoffs &amp; risks</a></li>
+      <li><a href="#impact"><span class="doc-toc-num">10</span>Impact</a></li>
     </ol>
   </aside>
 
@@ -110,6 +111,11 @@
         have to translate into config themselves. They interact directly with the o9 Solution
         Architect agent to do that work; the agent's own needs, structured errors, predictable
         ordering, resumable phases, shaped its underlying tools as much as any configurator's did.
+      </p>
+      <p>
+        The second user is <strong>pre-sales</strong>, who build a customised story for each prospect
+        and need a working demo of it fast. I scoped the product by interviewing both groups:
+        implementers about where the months go, and pre-sales about what a demo has to show.
       </p>
     </section>
 
@@ -231,7 +237,8 @@
         tool calls for it: human-in-the-loop by design, not bolted onto an autonomous system. For
         work that doesn&rsquo;t need a person at every step, there is an auto mode, where the agent
         decides which steps are safe to apply on its own. Either way, the limits are enforced by the
-        tools rather than the prompt, so build order and rollback hold in both modes.
+        tools rather than the prompt, so build order and rollback hold in both modes. Production is
+        snapshotted before every change, so any change can be rolled back.
       </p>
       <p>
         Failure handling gets the same treatment as a first-class flow, not an edge case. When a tool
@@ -242,6 +249,34 @@
         re-proposes the affected phase, instead of silently continuing or aborting the entire plan.
         Update tools are also required to surface downstream dependents before applying a change, so
         a configurator approving a risky update is making an informed call, not a blind one.
+      </p>
+    </section>
+
+    <section id="evals" class="doc-section reveal">
+      <h2>How we tested it</h2>
+      <p>
+        We tested the agent on real prospects, not made-up ones. For each prospect, the input was
+        what pre-sales already had: their requirement docs and meeting notes on the prospect&rsquo;s
+        problems and what the demo needed to show. The agent had one shot to go from those to a
+        working build, with no fixes from us along the way.
+      </p>
+      <div class="doc-metric-grid">
+        <div class="doc-metric">
+          <h4>What counted as a pass</h4>
+          <p>A build that works, no formatting issues, and a data model that tells the
+            prospect&rsquo;s story.</p>
+        </div>
+        <div class="doc-metric">
+          <h4>Who judged it</h4>
+          <p>Pre-sales, the people who would put the demo in front of the prospect, gave
+            feedback on every build.</p>
+        </div>
+      </div>
+      <h3>What launch taught us</h3>
+      <p>
+        After launch we added a screenshot step: the agent looks at the dashboards it built, spots
+        problems like misplaced KPIs, wrong colours or broken filters, and fixes them itself. The
+        same mechanism was later reused across o9&rsquo;s AI apps for debugging.
       </p>
     </section>
 
@@ -263,8 +298,12 @@
       <h2>Impact</h2>
       <div class="case-stats">
         <div class="stat">
-          <span class="stat-num">4&ndash;6mo &rarr; wks</span>
+          <span class="stat-num">4&ndash;6mo &rarr; days</span>
           <span class="stat-label">typical build time, greenfield &amp; extension</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Hours&ndash;days</span>
+          <span class="stat-label">for pre-sales to build a demo</span>
         </div>
       </div>
       <p>

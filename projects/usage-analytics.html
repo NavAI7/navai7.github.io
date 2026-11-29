@@ -57,7 +57,7 @@
     <div class="doc-skim-item"><span>Problem</span><p>Teams could describe their process in a meeting, but nobody could show what they actually did day to day.</p></div>
     <div class="doc-skim-item"><span>User</span><p>Team leads tracking where time goes, and implementation teams checking real adoption after go-live.</p></div>
     <div class="doc-skim-item"><span>Decision</span><p>Used click frequency on a graph, not a ranked feature list, so the resulting view of "the real process" preserved order as well as popularity.</p></div>
-    <div class="doc-skim-item"><span>Outcome</span><p>Feeds four report views, plus an agent that uses paths, handoffs and hours to surface insights and write a team's monthly summary.</p></div>
+    <div class="doc-skim-item"><span>Outcome</span><p>Answers what executives ask most, &ldquo;what is o9 doing for us?&rdquo; Tested against planted bottlenecks and raw logs; quick questions answered in 30&ndash;60 seconds.</p></div>
     <div class="doc-skim-item"><span>My role</span><p>Defined the four report views, the per-user/per-day computation approach, and the traceability requirement behind every summary number.</p></div>
   </div>
 </div>
@@ -74,8 +74,9 @@
       <li><a href="#system"><span class="doc-toc-num">05</span>System approach</a></li>
       <li><a href="#pm-decisions"><span class="doc-toc-num">06</span>Key PM decisions</a></li>
       <li><a href="#trust"><span class="doc-toc-num">07</span>Human-in-the-loop &amp; trust</a></li>
-      <li><a href="#tradeoffs"><span class="doc-toc-num">08</span>Tradeoffs &amp; risks</a></li>
-      <li><a href="#impact"><span class="doc-toc-num">09</span>Impact</a></li>
+      <li><a href="#evals"><span class="doc-toc-num">08</span>How we tested it</a></li>
+      <li><a href="#tradeoffs"><span class="doc-toc-num">09</span>Tradeoffs &amp; risks</a></li>
+      <li><a href="#impact"><span class="doc-toc-num">10</span>Impact</a></li>
     </ol>
   </aside>
 
@@ -91,6 +92,7 @@
       </p>
       <h3>What it answers</h3>
         <ul class="ua-questions">
+          <li>What is o9 actually doing for us?</li>
           <li>How do people actually use the platform?</li>
           <li>Which business processes do they follow?</li>
           <li>Where are the bottlenecks in those processes?</li>
@@ -108,7 +110,12 @@
     <section id="users" class="doc-section reveal">
       <h2>Users</h2>
       <p>
-        Team leads who need to know where their team's time actually goes are the primary audience,
+        <strong>Executives</strong> ask one question more than any other: what is o9 doing for us? This
+        answers it from the data. For example, it shows how much of the forecast planners override
+        and how much they leave touchless, and whether those overrides add accuracy or take it away.
+      </p>
+      <p>
+        Team leads who need to know where their team's time actually goes are the day-to-day audience,
         alongside implementation teams checking whether a delivered solution is genuinely being used
         or quietly abandoned after go-live. Individual platform users are the indirect beneficiaries:
         their real work becomes visible automatically, without filling out a status report about it.
@@ -248,6 +255,37 @@
       </p>
     </section>
 
+    <section id="evals" class="doc-section reveal">
+      <h2>How we tested it</h2>
+      <p>
+        We needed an answer key, so we made one. An internal team replicated up to two weeks of a
+        demand planning team&rsquo;s work on o9, with known bottlenecks planted in it on purpose.
+      </p>
+      <div class="doc-metric-grid">
+        <div class="doc-metric">
+          <h4>Did it find the problems?</h4>
+          <p>We checked whether the agent found the planted bottlenecks and gave the right
+            insights about where time goes and where work stalls.</p>
+        </div>
+        <div class="doc-metric">
+          <h4>Are the numbers right?</h4>
+          <p>Every number it reported, like hours, views and clicks, was checked against the raw
+            usage logs.</p>
+        </div>
+      </div>
+      <p>
+        Checking the numbers separately from the insights tells you which part went wrong: the
+        agent reading the data wrong, or drawing the wrong conclusion from the right data. After
+        release, a first check on an existing customer&rsquo;s data also looked accurate.
+      </p>
+      <h3>What launch taught us</h3>
+      <p>
+        We started with monthly executive summaries. Feedback showed people also wanted quick
+        answers to simple questions, so we added fast agent tools for views, clicks, time spent and
+        data changes. They answer in 30&ndash;60 seconds, depending on how much data there is.
+      </p>
+    </section>
+
     <section id="tradeoffs" class="doc-section reveal">
       <h2>Tradeoffs &amp; risks</h2>
       <p>
@@ -262,6 +300,12 @@
 
     <section id="impact" class="doc-section reveal">
       <h2>Impact</h2>
+      <div class="case-stats">
+        <div class="stat">
+          <span class="stat-num">30&ndash;60s</span>
+          <span class="stat-label">to answer a quick usage question</span>
+        </div>
+      </div>
       <p>
         Beyond the reporting views, the same monthly graphs are the input to an agent that turns the
         aggregated metrics into a plain-English monthly summary for a team lead, replacing a report a
