@@ -12,11 +12,11 @@
 <meta property="og:site_name" content="Navneeth Anil Kumar" />
 <meta property="og:url" content="https://navai7.github.io/projects/config-model-extension.html" />
 <meta property="og:title" content="Config Model Extension — Case Study" />
-<meta property="og:description" content="The o9 Solution Architect agent that turns a 4–6 month, expert-bound configuration build into an agent-executed, human-approved workflow that ships in days." />
+<meta property="og:description" content="The o9 Solution Architect agent that turns months of expert-bound configuration into an agent-executed, human-approved workflow that lets pre-sales build tailored demos in hours instead of months." />
 <meta property="og:image" content="https://navai7.github.io/assets/headshot.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Config Model Extension — Case Study" />
-<meta name="twitter:description" content="The o9 Solution Architect agent that turns a 4–6 month, expert-bound configuration build into an agent-executed, human-approved workflow that ships in days." />
+<meta name="twitter:description" content="The o9 Solution Architect agent that turns months of expert-bound configuration into an agent-executed, human-approved workflow that lets pre-sales build tailored demos in hours instead of months." />
 <meta name="twitter:image" content="https://navai7.github.io/assets/headshot.png" />
 
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -56,10 +56,10 @@
 <div class="doc-skim-wrap">
   <p class="doc-skim-label">TL;DR</p>
   <div class="doc-skim">
-    <div class="doc-skim-item"><span>Problem</span><p>Configuration took 4&ndash;6 months, was expert-bound, and relied on fragile manual dependency tracking.</p></div>
+    <div class="doc-skim-item"><span>Problem</span><p>Configuration took 2&ndash;3 months of a 4&ndash;6 month implementation, was expert-bound, and relied on fragile manual dependency tracking.</p></div>
     <div class="doc-skim-item"><span>User</span><p>Configurators, who use the o9 Solution Architect agent to provision or extend a tenant's configuration, and pre-sales building prospect demos.</p></div>
     <div class="doc-skim-item"><span>Decision</span><p>Shipped the agent's core capabilities before any dedicated UI, and scoped exactly which edits it could make safely on its own.</p></div>
-    <div class="doc-skim-item"><span>Outcome</span><p>4&ndash;6 month builds now ship in days, and pre-sales demo in hours to days. Tested on real prospects&rsquo; requirements and judged by pre-sales.</p></div>
+    <div class="doc-skim-item"><span>Outcome</span><p>Pre-sales build tailored demos in hours instead of months and have fully adopted it. Implementations are projected to drop from 4&ndash;6 months to weeks as field rollout continues. Tested on real prospects&rsquo; requirements and judged by pre-sales.</p></div>
     <div class="doc-skim-item"><span>My role</span><p>Ran the user research, wrote the PRD, set the guardrails and edit safety, deferred the UI, and set success metrics.</p></div>
   </div>
 </div>
@@ -147,7 +147,7 @@
       <h2>System approach</h2>
       <div class="doc-figure dia">
         <div class="dia-scroll">
-          <svg class="dia-svg" viewBox="0 0 720 506" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request and two graphs feed the Solution Architect agent, which reads both graphs, plans phases and asks for approval. A person approves each phase before dependency-ordered tools change the platform. Calls in the wrong order go back to the agent.">
+          <svg class="dia-svg" viewBox="0 0 720 506" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request and two graphs feed the Solution Architect agent, which reads both graphs, plans phases and asks for approval. A person approves any destructive change before dependency-ordered tools change the platform. Calls in the wrong order go back to the agent.">
             <defs><marker id="model-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
             <g class="d-part d-box" style="--o:11;--at:3.3s"><rect x="20" y="296" width="680" height="78" rx="10"/><text class="d-label" x="32" y="313">PHASED PLAN</text></g>
             <g class="d-part d-link know" style="--o:3;--at:0.4s"><path class="d-line" d="M120 80 V105 H230 V130" marker-end="url(#model-arrow)"/><path class="d-flow" d="M120 80 V105 H230 V130" pathLength="100"/></g>
@@ -172,13 +172,13 @@
             <g class="d-part d-node " style="--o:13;--at:3.8s"><rect x="200" y="322" width="152" height="40" rx="8"/><text class="d-title" x="276" y="346.5">Data-bearing</text></g>
             <g class="d-part d-node " style="--o:15;--at:4.1s"><rect x="366" y="322" width="152" height="40" rx="8"/><text class="d-title" x="442" y="346.5">Rules</text></g>
             <g class="d-part d-node " style="--o:17;--at:4.4s"><rect x="532" y="322" width="152" height="40" rx="8"/><text class="d-title" x="608" y="346.5">Plugins</text></g>
-            <g class="d-part d-node human" style="--o:20;--at:5s"><rect x="20" y="426" width="200" height="58" rx="8"/><text class="d-title" x="120" y="452">Human approval</text><text class="d-sub" x="120" y="469">one phase at a time</text></g>
+            <g class="d-part d-node human" style="--o:20;--at:5s"><rect x="20" y="426" width="200" height="58" rx="8"/><text class="d-title" x="120" y="452">Human approval</text><text class="d-sub" x="120" y="469">for destructive changes</text></g>
             <g class="d-part d-node key" style="--o:22;--at:5.7s"><rect x="260" y="426" width="200" height="58" rx="8"/><text class="d-title" x="360" y="452">CRUD tooling</text><text class="d-sub" x="360" y="469">enforces build order</text></g>
             <g class="d-part d-node " style="--o:24;--at:6.3s"><rect x="500" y="426" width="200" height="58" rx="8"/><text class="d-title" x="600" y="452">Platform</text><text class="d-sub" x="600" y="469">tenant configuration</text></g>
             <text class="d-part d-note" style="--o:26" x="566" y="393" text-anchor="middle">wrong order: sent back</text>
           </svg>
         </div>
-        <div class="doc-figure-caption">The agent plans from two graphs. A person approves each phase, and the tools send anything out of order back before it reaches the platform.</div>
+        <div class="doc-figure-caption">The agent plans from two graphs. A person approves destructive changes, and the tools send anything out of order back before it reaches the platform.</div>
       </div>
       <h3>Dependency-ordered tooling</h3>
       <p>
@@ -226,18 +226,24 @@
         <li><strong>Built the tools as the agent's foundation, not a generic API.</strong> Structured errors, predictable ordering, resumable phases, and modeling best practices were designed in because the o9 Solution Architect needed them, not bolted on afterward for a hypothetical external caller.</li>
         <li><strong>Scoped exactly which edits the agent could make safely on its own.</strong> Not every config entity tolerates the same blast radius of change, so some, like renaming an entity that's already referenced by procedures or plugins elsewhere, keep the same limitation the manual UI has today rather than ship a new, only-partial safety guarantee that looks safer than it is.</li>
         <li><strong>Decided against a dedicated UI up front.</strong> Shipping the agent's core capabilities first meant real usage patterns existed before deciding what a configuration UI should even look like. That later became Config Designer UI.</li>
-        <li><strong>Chose deliberately boring success metrics.</strong> Tool coverage, call success rate, and dependency-rejection rate, not agent reasoning quality. A foundational layer earns trust by being measurable, not by being clever.</li>
+        <li><strong>Tested on real prospects, not toy prompts.</strong> Pre-sales gave the agent real discovery notes and requirements, and it built each solution end to end. Every build was demo-ready: it worked, looked clean and told the prospect&rsquo;s story.</li>
       </ul>
     </section>
 
     <section id="trust" class="doc-section reveal">
       <h2>Human-in-the-loop &amp; trust</h2>
       <p>
-        By default, the configurator accepts, edits or rejects each phase before the agent makes the
-        tool calls for it: human-in-the-loop by design, not bolted onto an autonomous system. For
-        work that doesn&rsquo;t need a person at every step, there is an auto mode, where the agent
-        decides which steps are safe to apply on its own. Either way, the limits are enforced by the
-        tools rather than the prompt, so build order and rollback hold in both modes. Production is
+        By default, the agent asks the configurator before any destructive change, such as renaming
+        a dimension or attribute that rules and dashboards already use. Anything new, like
+        attributes, hierarchies, dashboards and reports, it applies on its own. It didn&rsquo;t start
+        that way: the first version asked for approval at every major build step, and users told
+        us it was too many clicks. So we cut the clicks, then moved approval to where the risk is.
+      </p>
+      <p>
+        For demos there is Autopilot, which builds the whole solution end to end, because a demo
+        tenant carries no real risk. It&rsquo;s recommended only for demo tenants; the platform
+        can&rsquo;t yet tell a demo tenant from a regular one, so the snapshot is the safety net. In
+        every mode, the limits are enforced by the tools rather than the prompt, and the tenant is
         snapshotted before every change, so any change can be rolled back.
       </p>
       <p>
@@ -298,17 +304,25 @@
       <h2>Impact</h2>
       <div class="case-stats">
         <div class="stat">
-          <span class="stat-num">4&ndash;6mo &rarr; days</span>
-          <span class="stat-label">typical build time, greenfield &amp; extension</span>
+          <span class="stat-num">Months &rarr; hours</span>
+          <span class="stat-label">to build a tailored pre-sales demo</span>
         </div>
         <div class="stat">
-          <span class="stat-num">Hours&ndash;days</span>
-          <span class="stat-label">for pre-sales to build a demo</span>
+          <span class="stat-num">Fully adopted</span>
+          <span class="stat-label">by pre-sales</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4&ndash;6mo &rarr; weeks</span>
+          <span class="stat-label">implementation, projected</span>
         </div>
       </div>
       <p>
-        Implementations that used to take four to six months can now ship in days, for
-        both greenfield tenant provisioning and extending an existing solution, for example moving a
+        A tailored demo used to take months to build, so pre-sales fell back on fixed templates and
+        only changed the names, which limited the story they could sell. They now build a demo
+        around each prospect&rsquo;s story in hours, and have fully adopted the agent. Field rollout
+        for implementations is under way: configuration is two to three months of a
+        four-to-six-month implementation, so we expect implementations to come down to weeks. That
+        applies to both greenfield tenant provisioning and extending an existing solution, for example moving a
         tenant from statistical to ML-based forecasting. The Solution Architect agent built here also
         became the engine behind <strong>Config Designer UI</strong>, and a related, adjacent tool
         surface reuses the same agent to generate synthetic dimension and measure-group data for
