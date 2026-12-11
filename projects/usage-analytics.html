@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Usage Analytics — Case Study — Navneeth Anil Kumar</title>
-<meta name="description" content="Case study: Usage Analytics, o9 Solutions. Turning platform clickstreams into process-level intelligence." />
+<meta name="description" content="Case study: Usage Analytics, o9 Solutions. Turning platform usage into process-level intelligence." />
 <link rel="canonical" href="https://navai7.github.io/projects/usage-analytics.html" />
 <meta name="theme-color" content="#0a0a0a" />
 
@@ -12,11 +12,11 @@
 <meta property="og:site_name" content="Navneeth Anil Kumar" />
 <meta property="og:url" content="https://navai7.github.io/projects/usage-analytics.html" />
 <meta property="og:title" content="Usage Analytics — Case Study" />
-<meta property="og:description" content="Turning raw platform clickstreams into the actual business processes people run, without asking anyone to self-report what they did." />
+<meta property="og:description" content="Turning platform usage into the actual business processes people run, without asking anyone to self-report what they did." />
 <meta property="og:image" content="https://navai7.github.io/assets/headshot.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Usage Analytics — Case Study" />
-<meta name="twitter:description" content="Turning raw platform clickstreams into the actual business processes people run, without asking anyone to self-report what they did." />
+<meta name="twitter:description" content="Turning platform usage into the actual business processes people run, without asking anyone to self-report what they did." />
 <meta name="twitter:image" content="https://navai7.github.io/assets/headshot.png" />
 
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -54,11 +54,11 @@
 <div class="doc-skim-wrap">
   <p class="doc-skim-label">TL;DR</p>
   <div class="doc-skim">
-    <div class="doc-skim-item"><span>Problem</span><p>Teams could describe their process in a meeting, but nobody could show what they actually did day to day.</p></div>
-    <div class="doc-skim-item"><span>User</span><p>Team leads tracking where time goes, and implementation teams checking real adoption after go-live.</p></div>
-    <div class="doc-skim-item"><span>Decision</span><p>Used click frequency on a graph, not a ranked feature list, so the resulting view of "the real process" preserved order as well as popularity.</p></div>
-    <div class="doc-skim-item"><span>Outcome</span><p>Answers what executives ask most, &ldquo;what is o9 doing for us?&rdquo; Tested against planted bottlenecks and raw logs; quick questions answered in 30&ndash;60 seconds.</p></div>
-    <div class="doc-skim-item"><span>My role</span><p>Defined the four report views, the per-user/per-day computation approach, and the traceability requirement behind every summary number.</p></div>
+    <div class="doc-skim-item"><span>Problem</span><p>In business reviews, executives kept asking how their teams used o9 and where value leaked. There was no useful usage data to answer from.</p></div>
+    <div class="doc-skim-item"><span>User</span><p>Executives asking what o9 is doing for them, and team leads tracking where their team&rsquo;s time goes.</p></div>
+    <div class="doc-skim-item"><span>Decision</span><p>Tracked actions, not every click or time on page. Open tabs inflate time on page; moves between dashboards show the real process.</p></div>
+    <div class="doc-skim-item"><span>Outcome</span><p>Answers what executives ask most, &ldquo;what is o9 doing for us?&rdquo; Found every planted bottleneck with no false alarms; quick questions answered in 30&ndash;60 seconds.</p></div>
+    <div class="doc-skim-item"><span>My role</span><p>Co-owned with another PM. Defined the four report views, the per-user/per-day computation approach, and the traceability requirement behind every summary number.</p></div>
   </div>
 </div>
 
@@ -85,10 +85,11 @@
     <section id="problem" class="doc-section reveal">
       <h2>Problem</h2>
       <p class="doc-dropcap">
-        Every click on the o9 platform, every filter applied, every action button fired, already
-        gets logged. What was missing was a way to turn that raw event stream into an answer to a
-        much more useful question: what is this team actually doing all month, and where is the
-        effort going?
+        In quarterly business reviews, executives kept asking the same things: how is adoption, how
+        are people using the platform, where is value leaking? For a company that sells digital
+        transformation, o9 wasn&rsquo;t capturing usage data that could answer them. This project is
+        where that started: turning what people do on the platform into an answer to a much more
+        useful question: what is this team actually doing all month, and where is the effort going?
       </p>
       <h3>What it answers</h3>
         <ul class="ua-questions">
@@ -115,26 +116,23 @@
         and how much they leave touchless, and whether those overrides add accuracy or take it away.
       </p>
       <p>
-        Team leads who need to know where their team's time actually goes are the day-to-day audience,
-        alongside implementation teams checking whether a delivered solution is genuinely being used
-        or quietly abandoned after go-live. Individual platform users are the indirect beneficiaries:
-        their real work becomes visible automatically, without filling out a status report about it.
+        Team leads who need to know where their team's time actually goes are the day-to-day audience.
+        Individual platform users are the indirect beneficiaries: their real work becomes visible
+        automatically, without filling out a status report about it, and the way experienced planners
+        work can be used to train newer ones.
       </p>
     </section>
 
     <section id="why-failed" class="doc-section reveal">
       <h2>Why existing approaches failed</h2>
       <p>
-        o9 platform usage is logged at a fine grain: every
-        <span class="gloss" tabindex="0">view<span class="gloss-tip">A saved combination of metrics and categories presented to a user.</span></span>
-        opened, every
-        <span class="gloss" tabindex="0">report<span class="gloss-tip">A specific chart or table surfaced inside a view.</span></span>
-        looked at, every
-        <span class="gloss" tabindex="0">action button<span class="gloss-tip">A UI trigger that runs a plugin or rule against the platform.</span></span>
-        fired. That log already exists. What doesn't exist by default is a way to read it as a
-        process rather than a list of isolated events. The only alternative was asking a team to
-        describe its own workflow in a meeting, which answers what people believe they do, not what
-        the data says they actually do.
+        The old view tracking recorded which
+        <span class="gloss" tabindex="0">views<span class="gloss-tip">A saved combination of metrics and categories presented to a user.</span></span>
+        people opened and how long they stayed. Time on page turned out to be meaningless: planners
+        keep many tabs open, so the clock keeps running while no decision is being made. Even where
+        events existed, nothing read them as a process rather than a list of isolated events. The
+        only alternative was asking a team to describe its own workflow in a meeting, which answers
+        what people believe they do, not what the data says they actually do.
       </p>
     </section>
 
@@ -237,6 +235,9 @@
     <section id="pm-decisions" class="doc-section reveal">
       <h2>Key PM decisions</h2>
       <ul>
+        <li><strong>Tracked actions, not every click.</strong> We could have captured every click and mined it all. In prototyping the raw logs were messy and most of them meant nothing, so we captured the moments a decision happens instead: running an
+        <span class="gloss" tabindex="0">action button<span class="gloss-tip">A UI trigger that runs a plugin or rule against the platform.</span></span>, editing data in a table, changing a dashboard filter, moving between dashboards. Those transitions turned out to carry the signal.</li>
+        <li><strong>Start from bottleneck patterns the field already knows.</strong> The agent checks first for patterns implementers see again and again: sequential work that could run in parallel, most of the work going through one person, and stop-start or idle days. Customers can give it extra skills to hunt for the bottlenecks that matter to them. It can surface others too, but when it finds nothing new it sticks to these rather than inventing problems.</li>
         <li><strong>Built per-user, per-day graphs first, not one giant graph.</strong> Keeping each unit of computation small and cheap is what makes daily reconstruction viable at all, and it keeps any single day's trace easy to inspect and debug on its own.</li>
         <li><strong>Chose frequency-weighted paths over a simple ranked feature list.</strong> A ranked list of "most clicked" would lose the sequence, what led to what. Frequency on a graph preserves order as well as popularity, which is what actually distinguishes a workflow from a pile of popular clicks.</li>
         <li><strong>Split into four report views instead of one dashboard.</strong> A team lead, someone auditing adoption, and someone hunting month-end crunches are asking different questions, so each gets a view shaped for its own question instead of one screen trying to answer all three at once.</li>
@@ -253,24 +254,30 @@
         monthly graph, which traces back to the daily graphs it was built from, so a skeptical reader
         can always click down to the raw path that produced any given claim.
       </p>
+      <p>
+        Per-person usage data is sensitive, so the agent is access controlled: configurators decide
+        which user roles can use it, and nobody else sees it.
+      </p>
     </section>
 
     <section id="evals" class="doc-section reveal">
       <h2>How we tested it</h2>
       <p>
         We needed an answer key, so we made one. An internal team replicated up to two weeks of a
-        demand planning team&rsquo;s work on o9, with known bottlenecks planted in it on purpose.
+        demand planning team&rsquo;s work on o9, with known bottlenecks planted in it on
+        purpose: sequential work that could have run in parallel, most of the work going through
+        one person, and stop-start or idle days.
       </p>
       <div class="doc-metric-grid">
         <div class="doc-metric">
           <h4>Did it find the problems?</h4>
-          <p>We checked whether the agent found the planted bottlenecks and gave the right
-            insights about where time goes and where work stalls.</p>
+          <p>It found every one, with no false alarms, and gave the right insights about where
+            time goes and where work stalls.</p>
         </div>
         <div class="doc-metric">
           <h4>Are the numbers right?</h4>
-          <p>Every number it reported, like hours, views and clicks, was checked against the raw
-            usage logs.</p>
+          <p>Every number it reported, like hours, views and clicks, matched the raw usage
+            logs.</p>
         </div>
       </div>
       <p>
@@ -302,18 +309,22 @@
       <h2>Impact</h2>
       <div class="case-stats">
         <div class="stat">
+          <span class="stat-num">No false alarms</span>
+          <span class="stat-label">every planted bottleneck found, every number matched the logs</span>
+        </div>
+        <div class="stat">
           <span class="stat-num">30&ndash;60s</span>
           <span class="stat-label">to answer a quick usage question</span>
         </div>
       </div>
       <p>
         Beyond the reporting views, the same monthly graphs are the input to an agent that turns the
-        aggregated metrics into a plain-English monthly summary for a team lead, replacing a report a
-        team lead used to have to assemble by hand every month. With handoffs and hours captured in
-        the same analytics layer, the agent can also point to where time goes and where work gets stuck. The same process-mining approach also
-        gives implementation teams an honest, data-backed way to see which parts of a solution are
-        actually being used, versus configured and forgotten, turning "is this adopted?" from a
-        guess into something they can check directly.
+        aggregated metrics into a plain-English summary for a team lead. How often it runs is up to
+        the customer; we recommend about a month, so processes and handoffs have time to show up.
+        With handoffs and hours captured in the same analytics layer, the agent can also point to
+        where time goes and where work gets stuck, and the results can be published to dashboards
+        that refresh on their own. It also gave o9 something it didn&rsquo;t have before: usage
+        data that actually means something.
       </p>
     </section>
 

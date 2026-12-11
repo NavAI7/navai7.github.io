@@ -961,7 +961,8 @@ em{ font-style:italic; }
 @media (max-width:520px){
   .case-stats{ grid-template-columns:minmax(0,1fr); gap:12px; }
   .case-stats .stat{ flex-direction:row; align-items:center; gap:14px; }
-  .case-stats .stat-num{ flex:0 0 88px; }
+  /* Wide enough for phrases like "Months → hours" to stay on one or two lines. */
+  .case-stats .stat-num{ flex:0 0 46%; }
   .case-stats .stat-label{ min-width:0; }
 }
 @media (prefers-reduced-motion: reduce){
